@@ -408,7 +408,7 @@ export const projects: Project[] = [
     tagline:
       'A low-cost, 3D-printed, tendon-driven hand controlled by voice, with a text classifier that understands loosely phrased commands.',
     kind: 'Research',
-    timeline: 'IGDTUW · B.Tech major project · 2026',
+    timeline: 'Undergrad Thesis Project · 2026',
     coverImage: p('bionic-hand', 'flexion-sequence.jpg'),
     tags: ['Arduino', 'MG996R servos', 'HC-05 Bluetooth', 'Linear SVM', '3D printing'],
     highlights: [
@@ -665,7 +665,7 @@ export const projects: Project[] = [
     tagline:
       'A comparison of Gemini, DeepSeek, Claude, GPT and LLaMA on performance and accuracy, ethics and bias mitigation, and usability and integration.',
     kind: 'Research',
-    timeline: 'IGDTUW · arXiv 2025',
+    timeline: 'arXiv · 2025',
     coverImage: p('conversational-ai', 'fig2-cognitive-capabilities.png'),
     tags: ['LLMs', 'Evaluation', 'AI ethics', 'Literature review'],
     highlights: [
