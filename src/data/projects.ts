@@ -62,7 +62,7 @@ export const projects: Project[] = [
     tagline:
       'Measuring how the arms and trunk move while a person puts on or takes off a top, when the garment hides the very joints we want to track.',
     kind: 'Research',
-    timeline: 'CHARM Lab, Stanford · Fall 2026',
+    timeline: 'CHARM Lab, Stanford · Sep 2026 – Present',
     coverImage: p('zipper-robot', 'standing-don-3.jpg'),
     coverVideo: p('zipper-robot', 'standing-don-3.mp4'),
     tags: ['OptiTrack', 'OpenCap', 'Movella DOT IMUs', 'OpenSim', 'Python'],
@@ -275,11 +275,11 @@ export const projects: Project[] = [
   // ================================================================ Pawnzi Scheme
   {
     slug: 'pawnzi-scheme',
-    title: 'Pawnzi Scheme, starring Pawn Malone',
+    title: 'Pawnzi Scheme',
     tagline:
-      'A two-armed robot chess hustler that moves real pieces, trash-talks your blunders, and lets you play a real board by voice alone.',
+      'A two-arm robot that plays chess on a physical board, with a voice mode so people who can no longer move pieces can still play.',
     kind: 'Robotics',
-    timeline: 'Cal Hacks 13.0',
+    timeline: 'Cal Hacks 13.0 · Oct 2026',
     coverImage: p('pawnzi-scheme', 'checkmate.jpg'),
     tags: ['Robot arms', 'Rust', 'Python', 'MuJoCo', 'Claude', 'Stockfish'],
     highlights: [
@@ -290,16 +290,16 @@ export const projects: Project[] = [
     ],
     overview: {
       text: [
-        'Every big city park has a chess hustler at a stone table with a clock, a stack of bills and running commentary on your mistakes. We built that guy: a robot that sits across a real wooden board, moves real pieces, slaps the clock and has opinions about your knight.',
-        'Then the problem changed the project. If the robot already has hands, it can be your hands. Many people who grew up playing chess can no longer pick up the pieces because of injury, arthritis, a stroke or ALS. So Pawn Malone got a second job: a voice mode where you say your move and the arm plays it for you.',
+        'Pawnzi Scheme is a chess-playing robot built around a physical board. One arm moves the pieces, a second arm presses the clock, and an animated persona on a tablet comments on the game.',
+        'The project is motivated by accessibility. Many people who play chess can no longer pick up the pieces because of injury, arthritis, a stroke or ALS. A voice mode lets them state a move aloud and have the arm play it, so they can still play on a real board.',
       ],
       parts: [
         {
           title: 'Problem hunt',
           bullets: [
             'We asked 13 people at a Stanford robotics center, students and organisers at Cal Hacks, and sponsors. Every big feature came from someone we talked to.',
-            'What we heard: accessibility and assistive robots for upper-limb disability; a tutor for beginners and a roaster for pros; name exactly who it helps and where AI could fail them.',
-            'The real problem: one problem, two players, nobody to play with. Chess players who can’t move the pieces, and lonely or beginner players.',
+            'Key themes: assistive robotics for upper-limb disability, coaching for beginners and challenge for experienced players, and being explicit about who the system helps and where AI could fail them.',
+            'Target users: chess players who can no longer move pieces, and beginners or players without a regular opponent.',
           ],
         },
       ],
@@ -307,19 +307,19 @@ export const projects: Project[] = [
     approach: {
       parts: [
         {
-          title: 'The experience',
+          title: 'Game flow',
           bullets: [
-            'The challenge: Claude picks a real, verified mate-in-2 from the Lichess puzzle database (only ones the arm can reach), or sets up a quick game against Stockfish matched to your level.',
-            'The stake: play money on the table, odds on the clock, double or nothing.',
-            'The sealed prediction: before you move, Pawn Malone seals his guess of your move as a salted cryptographic commitment, shown as a face-down card that flips after you press the clock.',
-            'The move: you move by hand or by voice; the big arm plays his reply, the small arm slams the clock, and the face reacts to a Stockfish grade of every move. He roasts the moves, never the person.',
+            'Challenge selection: Claude picks a verified mate-in-2 from the Lichess puzzle database (limited to positions the arm can reach), or sets up a short game against Stockfish matched to the player’s level.',
+            'Clock odds and a play-money stake add a game-show element.',
+            'Sealed prediction: before each move, the robot commits to its guess of the player’s move with a salted cryptographic commitment, revealed after the clock is pressed.',
+            'Moves: the player moves by hand or by voice; the large arm plays the reply, the small arm presses the clock, and the persona reacts to a Stockfish quality grade of each move.',
           ],
         },
         {
           title: 'Voice mode',
-          text: ['Voice mode works in both Hustle mode (you vs Pawn Malone) and Hands mode (the robot is everyone’s hands), so someone who can’t move pieces can still play a real board with family and friends.'],
+          text: ['Voice mode works when playing against the robot and when two people play each other with the robot moving the pieces, so someone who cannot move pieces can still play with family and friends.'],
           bullets: [
-            'Say it however you want: “Knight to f3” or “move my horse next to the king.”',
+            'Moves can be phrased formally (“Knight to f3”) or loosely (“move my horse next to the king”).',
             'Cartesia transcribes, Claude proposes exactly one move, and our rules engine accepts it only if it is exactly one legal move. Ambiguous or illegal: it asks again.',
             'You confirm by voice or tap, and the arm moves it through the same safety guard as every other move.',
           ],
@@ -358,7 +358,7 @@ export const projects: Project[] = [
           ],
         },
       ],
-      videos: [{ src: p('pawnzi-scheme', 'demo.mp4'), poster: p('pawnzi-scheme', 'demo.jpg'), caption: 'Pawn Malone at the table', portrait: true }],
+      videos: [{ src: p('pawnzi-scheme', 'demo.mp4'), poster: p('pawnzi-scheme', 'demo.jpg'), caption: 'The robot playing at the table', portrait: true }],
     },
     results: {
       bullets: [
@@ -371,8 +371,8 @@ export const projects: Project[] = [
     },
     challenges: {
       bullets: [
-        'A safety system that’s right is one that freezes: the composed simulation sometimes stalled 48 to 103 ms against a 47 ms freshness margin, and the guard froze the arms every time.',
-        'Robots hear themselves: a speaker saying “yes” could confirm a move, so Pawn Malone’s lines never contain “yes” or “no”.',
+        'Timing margins: the composed simulation sometimes stalled 48 to 103 ms against a 47 ms freshness margin, and the guard correctly froze the arms every time.',
+        'Self-triggering audio: the robot’s own speech could confirm a move, so its spoken lines never contain “yes” or “no”.',
         'The big arm has no brakes, so nothing cuts its power unless it is confirmed resting in its cradle.',
         'Licensing: we built OpenCV without GPL video codecs and audited 247 third-party packages across 23 lockfiles.',
       ],
@@ -382,15 +382,15 @@ export const projects: Project[] = [
         'Simulate before you power anything: the digital twin caught bugs that would have been expensive on a real arm.',
         'Put the AI where it’s good: Claude picks challenges and understands loose phrasing; it doesn’t need to be in charge of legality or motors.',
         'Contracts are worth it: writing every interface first let 14 programs come together in a weekend.',
-        'Next: run voice mode with people who’ve lost hand mobility, measure freeze latency on the real arms against a 150 ms target, and take Pawn Malone to a real park.',
+        'Next: test voice mode with people who have lost hand mobility, and measure freeze latency on the physical arms against a 150 ms target.',
       ],
     },
     images: [
-      { src: p('pawnzi-scheme', 'checkmate.jpg'), caption: 'Checkmate: the hustle pays off' },
+      { src: p('pawnzi-scheme', 'checkmate.jpg'), caption: 'Checkmate on the physical board' },
       { src: p('pawnzi-scheme', 'first-pick.jpg'), caption: 'First time it picked a pawn' },
       { src: p('pawnzi-scheme', 'center-drop.jpg'), caption: 'First time it dropped a pawn at the center' },
       { src: p('pawnzi-scheme', 'plays-with-engine.jpg'), caption: 'First time it plays with its brain' },
-      { src: p('pawnzi-scheme', 'persona-pawn-malone.jpg'), caption: 'The Pawn Malone persona' },
+      { src: p('pawnzi-scheme', 'persona-pawn-malone.jpg'), caption: 'The robot’s on-screen persona' },
       { src: p('pawnzi-scheme', 'persona-friend.jpg'), caption: 'A friend persona' },
       { src: p('pawnzi-scheme', 'at-the-table.jpg'), caption: 'At the table' },
     ],
@@ -408,7 +408,7 @@ export const projects: Project[] = [
     tagline:
       'A low-cost, 3D-printed, tendon-driven hand controlled by voice, with a text classifier that understands loosely phrased commands.',
     kind: 'Research',
-    timeline: 'Undergrad Thesis Project · 2026',
+    timeline: 'Undergrad Thesis Project · Jul 2025 – Jun 2026',
     coverImage: p('bionic-hand', 'flexion-sequence.jpg'),
     tags: ['Arduino', 'MG996R servos', 'HC-05 Bluetooth', 'Linear SVM', '3D printing'],
     highlights: [
@@ -557,7 +557,7 @@ export const projects: Project[] = [
     tagline:
       'An interactive shared state for agentic software engineering: one typed graph of an app that a developer and a coding agent both read and edit.',
     kind: 'AI systems',
-    timeline: 'Stanford CS 329M · Autumn 2026',
+    timeline: 'Stanford CS 329M · Sep – Dec 2026',
     coverImage: p('doppelganger', 'workstation.jpg'),
     tags: ['Coding agents', 'MCP', 'TypeScript', 'Code graphs', 'HCI'],
     highlights: [
@@ -665,7 +665,7 @@ export const projects: Project[] = [
     tagline:
       'A comparison of Gemini, DeepSeek, Claude, GPT and LLaMA on performance and accuracy, ethics and bias mitigation, and usability and integration.',
     kind: 'Research',
-    timeline: 'arXiv · 2025',
+    timeline: 'arXiv · Mar – Nov 2025',
     coverImage: p('conversational-ai', 'fig2-cognitive-capabilities.png'),
     tags: ['LLMs', 'Evaluation', 'AI ethics', 'Literature review'],
     highlights: [

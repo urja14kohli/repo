@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import type { Project } from '../data/projects'
 
 export default function ProjectCard({ project }: { project: Project }) {
-  const { slug, title, tagline, coverImage, tags = [] } = project
+  const { slug, title, tagline, coverImage, tags = [], timeline } = project
   return (
     <Link to={`/projects/${slug}`} className="card">
       <div className="card-cover">
@@ -14,6 +14,7 @@ export default function ProjectCard({ project }: { project: Project }) {
       </div>
       <div className="card-body">
         <h3>{title}</h3>
+        {timeline && <p className="card-meta">{timeline}</p>}
         <p className="card-tagline">{tagline}</p>
         {tags.length > 0 && (
           <ul className="tags">

@@ -103,6 +103,7 @@ h3 { font-size: 20px; }
 }
 .card-body { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 24px; flex: 1; }
 .card-body h3 { font-size: 22px; }
+.card-meta { margin: -4px 0 0; font-size: 13.5px; color: var(--muted); }
 .card-tagline { margin: 0; color: var(--muted); font-size: 15px; }
 
 .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
