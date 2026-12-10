@@ -1,5 +1,5 @@
 // All project content lives here. The home grid and every project page render from this array.
-// To add a project: put its media in public/projects/<slug>/ and add one object below.
+// To add a project: put its media in public/media/<slug>/ and add one object below.
 // Any string that starts with "TODO:" renders as a visible placeholder on the site.
 
 export type Figure = { src: string; caption?: string }
@@ -43,7 +43,7 @@ export type Project = {
   links?: Links
 }
 
-const p = (slug: string, file: string) => `${import.meta.env.BASE_URL}projects/${slug}/${file}`
+const p = (slug: string, file: string) => `${import.meta.env.BASE_URL}media/${slug}/${file}`
 
 export const projects: Project[] = [
   // ---------------------------------------------------------------- Zipper Robot

@@ -20,11 +20,11 @@ npm run preview    # serve dist/ locally
 | `src/pages/ProjectPage.tsx` | The single template every project page uses (`/projects/:slug`). |
 | `src/pages/Home.tsx` | Intro and the project grid. |
 | `src/pages/NotFound.tsx` | 404 page for unknown routes and slugs. |
-| `public/projects/<slug>/` | Each project's videos, posters, images and PDFs. |
+| `public/media/<slug>/` | Each project's videos, posters, images and PDFs. |
 
 ### Add a project
 
-1. Put its media in `public/projects/<new-slug>/`.
+1. Put its media in `public/media/<new-slug>/`.
 2. Add one object to the `projects` array in `src/data/projects.ts`. Only `slug`, `title` and `tagline` are required. Empty sections are hidden.
 3. Any text that starts with `TODO:` shows up on the page as a highlighted placeholder.
 
@@ -35,7 +35,7 @@ Order in the array = order on the home page and in the previous/next navigation.
 Videos use native `<video controls preload="metadata">` with a poster image. To make a poster from a frame:
 
 ```bash
-ffmpeg -ss 5 -i public/projects/<slug>/clip.mp4 -frames:v 1 -vf "scale='min(1280,iw)':-2" -q:v 3 public/projects/<slug>/clip.jpg
+ffmpeg -ss 5 -i public/media/<slug>/clip.mp4 -frames:v 1 -vf "scale='min(1280,iw)':-2" -q:v 3 public/media/<slug>/clip.jpg
 ```
 
 Keep each video under about 50 MB. To compress a large one:
