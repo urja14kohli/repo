@@ -115,9 +115,7 @@ export default function ProjectPage() {
       {/* 1. Hero */}
       <header className="hero">
         <Link to="/#projects" className="back">← All projects</Link>
-        <p className="eyebrow">
-          {[project.kind, project.timeline].filter(Boolean).join(' · ')}
-        </p>
+        {project.timeline && <p className="meta">{project.timeline}</p>}
         <h1>{project.title}</h1>
         <p className="lead">{project.tagline}</p>
         {!!project.tags?.length && (

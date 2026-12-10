@@ -54,6 +54,7 @@ h3 { font-size: 20px; }
   text-transform: uppercase;
   color: var(--accent);
 }
+.meta { margin: 0; font-size: 15px; color: var(--muted); }
 .lead { margin: 0; max-width: 720px; font-size: 19px; color: var(--muted); }
 
 /* Header + footer */

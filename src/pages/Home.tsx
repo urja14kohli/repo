@@ -14,7 +14,6 @@ export default function Home() {
   return (
     <div className="wrap">
       <section className="intro">
-        <p className="eyebrow">Research and projects</p>
         <h1>{profile.name}</h1>
         <p className="lead">{profile.intro}</p>
         <div className="pills">
