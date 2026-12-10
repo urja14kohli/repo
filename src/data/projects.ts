@@ -100,7 +100,6 @@ export const projects: Project[] = [
               ['IMU sensors', 'Reliable, not affected by occlusion', 'Drift; must be matched to the skeleton afterwards'],
               ['Active markers', 'Reliable', 'Occluded by clothing; needs a battery pack and electronics'],
               ['Xsens IMU suit', 'Reliable, not affected by occlusion', 'Very expensive, produced on request'],
-              ['YSuit (capacitive fabric suit)', 'Reliable, not affected by occlusion', 'Not openly available, tailored to one body'],
             ],
           },
         },
@@ -238,7 +237,6 @@ export const projects: Project[] = [
         'Record: 3+ markers per arm segment; calibrate OpenCap per posture (10 s each, sitting ≠ standing).',
         'Process: cubic fill under 0.6 s and the trained fill above; flag skeleton jumps; leave unsure names blank.',
         'Validate: score Motive’s fill on hidden markers; more participants and trials.',
-        'Collaboration with Prof. Sung (UPenn) and Prof. Kramer-Bottiglio (Princeton) to use the YSuit.',
       ],
     },
     more: {
