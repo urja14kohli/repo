@@ -267,7 +267,7 @@ export const projects: Project[] = [
     links: {
       github: 'https://github.com/urja14kohli/zipperbot',
       extra: [
-        { label: 'Lab presentation (Stanford login)', href: 'https://docs.google.com/presentation/d/166Ihr3D-1uDqrdnu9Ll4HYSF8YWPtm4B_0xz76ymUPU/edit?usp=sharing' },
+        { label: 'Lab presentation (Stanford only)', href: 'https://docs.google.com/presentation/d/166Ihr3D-1uDqrdnu9Ll4HYSF8YWPtm4B_0xz76ymUPU/edit?usp=sharing' },
       ],
     },
   },
