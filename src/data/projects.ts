@@ -50,6 +50,7 @@ export type Project = {
   videos?: Video[]
   images?: Figure[]
   links?: Links
+  more?: { text: string; label: string; href: string }
 }
 
 const p = (slug: string, file: string) => `${import.meta.env.BASE_URL}media/${slug}/${file}`
@@ -83,7 +84,6 @@ export const projects: Project[] = [
           text: [
             'The closest existing dataset, ROSELab (NGU) action recognition, records jacket donning and doffing with Kinect depth cameras. We could not import it successfully into OpenSim, which motivated recording our own data with better tracking.',
           ],
-          figures: [{ src: p('zipper-robot', 'rose-dataset-opensim.jpg'), caption: 'Attempting to bring the ROSELab jacket data into OpenSim' }],
         },
       ],
     },
@@ -113,7 +113,6 @@ export const projects: Project[] = [
             'Tasks: don and doff a top, standing and sitting, 3 to 4 trials each.',
           ],
           figures: [
-            { src: p('zipper-robot', 'opencap-camera-layout.jpg'), caption: 'OpenCap three-phone camera layout' },
             { src: p('zipper-robot', 's-skel-imu.png'), caption: 'Placement of the 25 markers and 4 IMUs' },
           ],
         },
@@ -146,8 +145,6 @@ export const projects: Project[] = [
           },
           figures: [
             { src: p('zipper-robot', 'garment-1-knit-mesh.jpg'), caption: '1. Knitted mesh shirt' },
-            { src: p('zipper-robot', 'garment-2-mesh-jacket.jpg'), caption: '2. Wide-mesh jacket' },
-            { src: p('zipper-robot', 'garment-3-tulle-top.jpg'), caption: '3. Tulle top' },
             { src: p('zipper-robot', 'garment-4-tulle-taped.jpg'), caption: '4. Tulle top over a taped suit' },
           ],
         },
@@ -168,14 +165,12 @@ export const projects: Project[] = [
             'IMU-only angles: start from the OptiTrack pose, then integrate the IMU rotations alone, using leave-one-out mounting estimates.',
             'Gap-filling test: hide 0.5 to 3 s of OptiTrack data where the markers were actually visible, refill it by interpolation or by the IMU anchored at both gap ends, and score against the hidden data.',
           ],
-          figures: [{ src: p('zipper-robot', 'imus.jpg'), caption: 'The Movella DOT IMUs' }],
         },
         {
           title: 'Relabeling markers Motive never named',
           text: [
             'Motive waits for the whole skeleton to fit before it labels anything, so the start of a trial is often unlabeled. Our relabeler checks existing labels against a body model, extends marker paths only where the skeleton expects that marker, and runs forwards and backwards in time starting from the head, pelvis and hands.',
           ],
-          figures: [{ src: p('zipper-robot', 'relabeling.jpg'), caption: 'Straight from Motive (left) vs after relabeling (right)' }],
         },
       ],
     },
@@ -187,9 +182,6 @@ export const projects: Project[] = [
           text: [
             'Recorded side by side, OpenCap followed the overall movement, but its arm angles differed from OptiTrack by about 23° to 32°. Trunk lean agreed within about 4°. OptiTrack therefore stays the reference, and the problem becomes keeping its markers visible.',
           ],
-          videos: [
-            { src: p('zipper-robot', 'opencap-vs-optitrack.mp4'), poster: p('zipper-robot', 'opencap-vs-optitrack.jpg'), caption: 'Standing doff recorded with both systems: phone video, OpenCap skeleton and OptiTrack skeleton' },
-          ],
           figures: [{ src: p('zipper-robot', 'f-opencap.png'), caption: 'Difference from OptiTrack per angle: arm angles 23–32° off, trunk within 4°', wide: true }],
         },
         {
@@ -199,8 +191,6 @@ export const projects: Project[] = [
           ],
           figures: [
             { src: p('zipper-robot', 'wrist-visibility.png'), caption: 'Wrist and hand markers visible (% of the time), setups 1 to 4' },
-            { src: p('zipper-robot', 'f-gaps.png'), caption: 'Glove-marker time seen vs lost in short and long gaps, by garment' },
-            { src: p('zipper-robot', 'f-heat.png'), caption: '% of tracked frames each marker was seen, by session', wide: true },
           ],
         },
         {
@@ -208,14 +198,8 @@ export const projects: Project[] = [
           text: [
             'With the mesh jacket, 7 of 8 take-off trials lost the skeleton at the start. With the tulle top over the taped suit, all 12 trials were tracked from the first frame. Trials of the same task follow nearly the same movement: for standing don, the coefficient of multiple correlation was 0.68 to 0.76 with tulle vs 0.27 to 0.56 with the mesh jacket. The elbow varies more from trial to trial than the shoulder.',
           ],
-          videos: [
-            { src: p('zipper-robot', 'sitting-doff-3.mp4'), poster: p('zipper-robot', 'sitting-doff-3.jpg'), caption: 'Sitting take-off in the tulle top: three trials side by side, with elbow and shoulder angles synced by % of the movement' },
-          ],
           figures: [
-            { src: p('zipper-robot', 'f-raster.png'), caption: 'Skeleton tracked over time in every trial: mesh jacket (left) vs tulle top over a taped suit (right)', wide: true },
             { src: p('zipper-robot', 'f-cmc.png'), caption: 'Repeatability (CMC) per angle: mesh jacket vs tulle top' },
-            { src: p('zipper-robot', 'frames-sitting-takeoff.png'), caption: 'Filmstrip of a sitting take-off' },
-            { src: p('zipper-robot', 'f-wave.png'), caption: 'Shoulder and elbow angles for all four tasks, left and right arm', wide: true },
           ],
         },
         {
@@ -224,7 +208,6 @@ export const projects: Project[] = [
             'The IMU-only elbow angle follows OptiTrack in shape (median r = 0.85) but drifts over longer stretches. Used to fill 1 to 3 s gaps, anchored at both ends, the IMU gave about 40% less error than linear interpolation. IMUs work best together with OptiTrack.',
           ],
           figures: [
-            { src: p('zipper-robot', 'f-imu-trace.png'), caption: 'IMU-only elbow angle vs OptiTrack; grey = wrist markers hidden', wide: true },
             { src: p('zipper-robot', 'f-gapfill.png'), caption: 'Elbow error inside simulated gaps: interpolation vs IMU-assisted fill' },
           ],
         },
@@ -235,7 +218,6 @@ export const projects: Project[] = [
             'When a marker hides, the export goes blank and Motive’s skeleton guesses from the visible markers without looking ahead, then snaps back: a 25.6 cm marker jump after a 0.5 s gap, a typical 3–5 cm miss, 37+ cm for the worst 1 in 10 long gaps, and 60 cm after 11 s.',
             'Held-out tests: a trained gap fill beats cubic on long gaps (5.0 → 3.6 cm, better in 7 of 7 trials); Motive’s skeleton beats OpenCap as a live guess (8.6 vs 12.4 cm) and adding OpenCap gave no gain; skipping unsure labels gives 97% right on the names kept.',
           ],
-          figures: [{ src: p('zipper-robot', 'hidden-marker-gap.jpg'), caption: 'A hidden left-elbow marker: what the export holds vs where Motive’s skeleton puts it' }],
         },
       ],
     },
@@ -259,11 +241,11 @@ export const projects: Project[] = [
         'Collaboration with Prof. Sung (UPenn) and Prof. Kramer-Bottiglio (Princeton) to use the YSuit.',
       ],
     },
-    images: [
-      { src: p('zipper-robot', 'all-trials.gif'), caption: 'All four tasks, three trials each, synced by % of the movement' },
-      { src: p('zipper-robot', 'optitrack-suit.jpg'), caption: 'OptiTrack marker suit' },
-      { src: p('zipper-robot', 'opencap-skeleton.jpg'), caption: 'OpenCap reconstructed skeleton and phone views' },
-    ],
+    more: {
+      text: 'This page shows a selection. The full set of plots, trial videos and per-session results is in the lab presentation.',
+      label: 'Open the lab presentation (Stanford only)',
+      href: 'https://docs.google.com/presentation/d/166Ihr3D-1uDqrdnu9Ll4HYSF8YWPtm4B_0xz76ymUPU/edit?usp=sharing',
+    },
     links: {
       github: 'https://github.com/urja14kohli/zipperbot',
       extra: [

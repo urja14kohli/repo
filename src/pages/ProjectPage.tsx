@@ -158,6 +158,12 @@ export default function ProjectPage() {
           </div>
         </section>
       )}
+      {project.more && (
+        <aside className="more-note">
+          <p>{project.more.text}</p>
+          <a className="btn ghost" href={project.more.href} target="_blank" rel="noreferrer">{project.more.label} ↗</a>
+        </aside>
+      )}
       <Block id="challenges" title="Challenges & Limitations" section={project.challenges} />
       <Block id="learnings" title="Learnings & Next Steps" section={project.learnings} />
 

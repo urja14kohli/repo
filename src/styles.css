@@ -207,3 +207,11 @@ figcaption { font-size: 14px; color: var(--muted); line-height: 1.45; }
 .table-wrap th { background: var(--chip); font-weight: 600; white-space: nowrap; }
 .table-wrap tr:last-child td { border-bottom: none; }
 .table-caption { margin: 0; padding: 8px 14px 10px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); }
+
+/* "See more" note */
+.more-note {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 14px;
+  margin: 8px 0 40px; padding: 22px 24px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+}
+.more-note p { margin: 0; color: var(--muted); max-width: 680px; }
