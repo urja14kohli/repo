@@ -26,7 +26,6 @@ npm run preview    # serve dist/ locally
 
 1. Put its media in `public/media/<new-slug>/`.
 2. Add one object to the `projects` array in `src/data/projects.ts`. Only `slug`, `title` and `tagline` are required. Empty sections are hidden.
-3. Any text that starts with `TODO:` shows up on the page as a highlighted placeholder.
 
 Order in the array = order on the home page and in the previous/next navigation.
 

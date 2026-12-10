@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getProject, projects, type Figure, type Links, type Section, type Table, type Video } from '../data/projects'
-import Text from '../components/Text'
 import NotFound from './NotFound'
 
 const external = { target: '_blank', rel: 'noreferrer' }
@@ -59,8 +58,8 @@ function DataTable({ table }: { table: Table }) {
 function SectionBody({ section }: { section: Section }) {
   return (
     <>
-      {section.text?.map((t) => <p key={t}><Text>{t}</Text></p>)}
-      {!!section.bullets?.length && <ul>{section.bullets.map((b) => <li key={b}><Text>{b}</Text></li>)}</ul>}
+      {section.text?.map((t) => <p key={t}>{t}</p>)}
+      {!!section.bullets?.length && <ul>{section.bullets.map((b) => <li key={b}>{b}</li>)}</ul>}
       {section.table && <DataTable table={section.table} />}
       {!!section.videos?.length && <Videos items={section.videos} />}
       {!!section.figures?.length && <Figures items={section.figures} />}

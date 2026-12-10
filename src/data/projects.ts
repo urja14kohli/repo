@@ -1,6 +1,5 @@
 // All project content lives here. The home grid and every project page render from this array.
 // To add a project: put its media in public/media/<slug>/ and add one object below.
-// Any string that starts with "TODO:" renders as a visible placeholder on the site.
 
 export type Figure = { src: string; caption?: string; /** Span the full width of the section. */ wide?: boolean }
 export type Video = { src: string; poster?: string; caption?: string; /** Tall phone video. */ portrait?: boolean }
@@ -614,7 +613,7 @@ export const projects: Project[] = [
           table: {
             head: ['App', 'Routes', 'Functions', 'Tables', 'Screens', 'Interactions'],
             rows: [
-              ['lab1-todoApp', '12/12', '64/64', '3/3', '13/13', '47/49'],
+              ['To-do app (lab1)', '12/12', '64/64', '3/3', '13/13', '47/49'],
               ['TripN (MongoDB)', '18/18', '21/21', '5/5', '8/8', '27/28'],
               ['Mirador (~10k lines)', '56/56', '176/176', '17/17', '28/28', '193'],
             ],

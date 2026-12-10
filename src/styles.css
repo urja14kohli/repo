@@ -7,8 +7,6 @@
   --chip: #f2f0ec;
   --accent: #8c1515;
   --accent-ink: #ffffff;
-  --todo-bg: #fff4d6;
-  --todo-ink: #7a5200;
   --radius: 12px;
   --serif: 'Source Serif 4', Georgia, serif;
   --sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -24,8 +22,6 @@
     --chip: #262626;
     --accent: #e06a6a;
     --accent-ink: #141414;
-    --todo-bg: #3a2f12;
-    --todo-ink: #f3d27a;
     color-scheme: dark;
   }
 }
@@ -59,15 +55,6 @@ h3 { font-size: 20px; }
   color: var(--accent);
 }
 .lead { margin: 0; max-width: 720px; font-size: 19px; color: var(--muted); }
-.todo {
-  display: inline;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: var(--todo-bg);
-  color: var(--todo-ink);
-  font-size: .92em;
-  font-weight: 500;
-}
 
 /* Header + footer */
 .site-header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
