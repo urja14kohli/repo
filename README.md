@@ -1,4 +1,4 @@
-# urja14kohli.github.io
+# Urja Kohli · Research and projects
 
 Urja Kohli's research and projects site. Built with Vite, React and React Router as a static site. There is no backend.
 
@@ -49,6 +49,8 @@ ffmpeg -i input.mp4 -c:v libx264 -preset veryfast -crf 26 -vf "scale='min(1280,i
 The workflow in `.github/workflows/deploy.yml` builds the site and publishes `dist/` on every push to `main`.
 
 1. On GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions** (one-time).
-2. Push to `main`. The site goes live at https://urja14kohli.github.io.
+2. Push to `main`. The site goes live at https://urja14kohli.github.io/repo/.
+
+The workflow sets the base path from the repo name, so links and media work under `/repo/`. If the repo is renamed to `urja14kohli.github.io`, the site moves to https://urja14kohli.github.io with no code changes.
 
 `npm run build` also copies `index.html` to `404.html`, so a direct link or a refresh on a project URL like `/projects/bionic-hand` still loads the app on GitHub Pages.

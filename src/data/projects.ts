@@ -43,7 +43,7 @@ export type Project = {
   links?: Links
 }
 
-const p = (slug: string, file: string) => `/projects/${slug}/${file}`
+const p = (slug: string, file: string) => `${import.meta.env.BASE_URL}projects/${slug}/${file}`
 
 export const projects: Project[] = [
   // ---------------------------------------------------------------- Zipper Robot
