@@ -727,8 +727,6 @@ export const projects: Project[] = [
     },
     links: {
       paper: 'https://arxiv.org/abs/2510.22729',
-      report: p('conversational-ai', 'paper.pdf'),
-      reportLabel: 'Paper (PDF)',
     },
   },
 
