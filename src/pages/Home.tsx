@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import ProjectCard from '../components/ProjectCard'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
+import Icon from '../components/Icon'
 
 export default function Home() {
   const { hash } = useLocation()
@@ -19,6 +20,7 @@ export default function Home() {
         <div className="pills">
           {profile.links.map((l) => (
             <a key={l.href} className="pill" href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+              <Icon name={l.icon} />
               {l.label}
             </a>
           ))}

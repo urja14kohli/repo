@@ -57,12 +57,7 @@ h3 { font-size: 20px; }
 .meta { margin: 0; font-size: 15px; color: var(--muted); }
 .lead { margin: 0; max-width: 720px; font-size: 19px; color: var(--muted); }
 
-/* Header + footer */
-.site-header { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
-.site-header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
-.brand { font-family: var(--serif); font-weight: 600; font-size: 20px; color: var(--ink); text-decoration: none; }
-.site-header nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px; }
-.site-header nav a:hover { color: var(--accent); }
+/* Footer */
 .site-footer {
   display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between;
   margin-top: 96px; padding-top: 24px; padding-bottom: 40px;
@@ -74,12 +69,13 @@ h3 { font-size: 20px; }
 .intro { display: flex; flex-direction: column; gap: 18px; padding: 72px 0 48px; }
 .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 .pill {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
   border: 1px solid var(--line); border-radius: 999px;
   color: var(--ink); text-decoration: none; font-weight: 500; font-size: 15px;
 }
 .pill:hover { border-color: var(--ink); }
-.projects { display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 80px; }
+.icon { width: 18px; height: 18px; flex: none; }
+.projects { display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 24px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 24px; }
 
 .card {

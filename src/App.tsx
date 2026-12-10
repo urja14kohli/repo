@@ -3,7 +3,6 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import ProjectPage from './pages/ProjectPage'
 import NotFound from './pages/NotFound'
-import SiteHeader from './components/SiteHeader'
 import { profile } from './data/profile'
 
 function ScrollToTop() {
@@ -18,7 +17,6 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
-      <SiteHeader />
       <main>
         <Routes>
           <Route path="/" element={<Home />} />

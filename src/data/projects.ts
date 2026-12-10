@@ -65,7 +65,7 @@ export const projects: Project[] = [
     timeline: 'CHARM Lab, Stanford · Sep 2026 – Present',
     coverImage: p('zipper-robot', 'standing-don-3.jpg'),
     coverVideo: p('zipper-robot', 'standing-don-3.mp4'),
-    tags: ['OptiTrack', 'OpenCap', 'Movella DOT IMUs', 'OpenSim', 'Python'],
+    tags: ['Python', 'OptiTrack', 'OpenCap', 'Movella DOT IMUs', 'OpenSim'],
     highlights: [
       { value: '55% → 85%', label: 'wrist and hand markers visible, knitted mesh vs tulle top over a taped suit' },
       { value: '42% → 11%', label: 'glove-marker time lost in long gaps (≥ 0.5 s)' },
